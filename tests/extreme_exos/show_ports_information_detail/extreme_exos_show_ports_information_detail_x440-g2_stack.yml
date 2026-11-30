@@ -1,0 +1,52 @@
+---
+parsed_sample:
+  - admin_state: "Enabled"
+    description: ""
+    interface: "1:47"
+    link_downs_last: "--"
+    link_downs_num: "0"
+    link_state: "Ready"
+    link_ups_last: "--"
+    link_ups_num: "0"
+    random_early_drop: "Unsupported"
+    tagged_vlan_id: []
+    type: "NONE "
+    untagged_vlan_id: []
+    virtual_router: "VR-Default"
+    vlan_id: []
+  - admin_state: "Enabled"
+    description: ""
+    interface: "1:48"
+    link_downs_last: "Wed Mar 04 08:37:02 2026"
+    link_downs_num: "2"
+    link_state: "Active,"
+    link_ups_last: "Wed Mar 04 08:39:25 2026"
+    link_ups_num: "3"
+    random_early_drop: "Unsupported"
+    tagged_vlan_id:
+      - "1"
+      - "101"
+      - "102"
+      - "103"
+    type: "SX "
+    untagged_vlan_id: []
+    virtual_router: "VR-Default"
+    vlan_id:
+      - "1"
+      - "101"
+      - "102"
+      - "103"
+  - admin_state: "Enabled with  10G full-duplex"
+    description: ""
+    interface: "1:49"
+    link_downs_last: "--"
+    link_downs_num: "0"
+    link_state: "Not"
+    link_ups_last: "--"
+    link_ups_num: "0"
+    random_early_drop: "Unsupported"
+    tagged_vlan_id: []
+    type: "SF+_CX1m "
+    untagged_vlan_id: []
+    virtual_router: "VR-Default"
+    vlan_id: []

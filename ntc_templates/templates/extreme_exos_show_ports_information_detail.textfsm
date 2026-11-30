@@ -56,4 +56,7 @@ Start
   ^\s*(\S+\s+)+VLANs?(\s+\S+)?:\s+\S+\s*$$
   ^\s*(EEE|MACsec|auto-polarity|Forward-Error-Correction|Link-Flap\s+Detection):
   ^\s*(QOS\s+Profile\s+Settings:\s+)?QP\d+\s+MinBw\s+=
+  ^\s*(Redundant\s+Type|Preferred\s+medium):
+  ^\s*(Copper|Fiber)\s+Medium\s+Configuration:
+  ^\s+$$
   ^. -> Error
