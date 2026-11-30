@@ -1,4 +1,4 @@
-Value INTERFACE (\d+)
+Value INTERFACE (\d+(?::\d+)*)
 Value DESCRIPTION (.*)
 Value VIRTUAL_ROUTER (.*)
 Value TYPE (.*)
@@ -13,7 +13,7 @@ Value List VLAN_ID (\d+)
 
 Start
   ^\s*Port:.*$$ -> Continue.Record
-  ^\s*Port:\s*${INTERFACE}\s*$$
+  ^\s*Port:\s*${INTERFACE}(?:\(.*\))?:?\s*$$
   ^\s*Description\s+String:\s*\"${DESCRIPTION}\"\s*$$
   ^\s*Virtual-router:\s*${VIRTUAL_ROUTER}\s*$$
   ^\s*Type:\s*${TYPE}\s*$$
@@ -44,4 +44,6 @@ Start
   ^\s*VMAN\s+CEP\s+egress\s+filtering:
   ^\s*(Isolation|PTP\s+Configured|Time-Stamping\s+Mode):
   ^\s*(\S+\s+)+VLANs?(\s+\S+)?:\s+\S+\s*$$
+  ^\s*(EEE|MACsec|auto-polarity|Forward-Error-Correction|Link-Flap\s+Detection):
+  ^\s*(QOS\s+Profile\s+Settings:\s+)?QP\d+\s+MinBw\s+=
   ^. -> Error
