@@ -1,4 +1,5 @@
 Value INTERFACE (\d+(?::\d+)*)
+Value DISPLAY_STRING (.+)
 Value DESCRIPTION (.*)
 Value VIRTUAL_ROUTER (.*)
 Value TYPE (.*)
@@ -23,7 +24,7 @@ Value List TAGGED_VLAN_ID (\d+)
 
 Start
   ^\s*Port:.*$$ -> Continue.Record
-  ^\s*Port:\s*${INTERFACE}(?:\(.*\))?:?\s*$$
+  ^\s*Port:\s*${INTERFACE}(?:\(${DISPLAY_STRING}\))?:?\s*$$
   ^\s*Description\s+String:\s*\"${DESCRIPTION}\"\s*$$
   ^\s*Virtual-router:\s*${VIRTUAL_ROUTER}\s*$$
   ^\s*Type:\s*${TYPE}\s*$$
