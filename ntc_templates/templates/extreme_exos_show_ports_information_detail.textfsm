@@ -1,4 +1,4 @@
-Value INTERFACE (\d+)
+Value INTERFACE (\d+(?::\d+)*)
 Value DESCRIPTION (.*)
 Value VIRTUAL_ROUTER (.*)
 Value TYPE (.*)
@@ -10,20 +10,30 @@ Value LINK_UPS_LAST (.*)
 Value LINK_DOWNS_NUM (\d+)
 Value LINK_DOWNS_LAST (.*)
 Value List VLAN_ID (\d+)
+Value List UNTAGGED_VLAN_ID (\d+)
+Value List TAGGED_VLAN_ID (\d+)
 
 Start
   ^\s*Port:.*$$ -> Continue.Record
-  ^\s*Port:\s*${INTERFACE}\s*$$
+  ^\s*Port:\s*${INTERFACE}(?:\(.*\))?:?\s*$$
   ^\s*Description\s+String:\s*\"${DESCRIPTION}\"\s*$$
   ^\s*Virtual-router:\s*${VIRTUAL_ROUTER}\s*$$
   ^\s*Type:\s*${TYPE}\s*$$
   ^\s*Random\s+Early\s+drop:\s*${RANDOM_EARLY_DROP}\s*$$
   ^\s*Admin\s+state:\s*${ADMIN_STATE}
+  # LINK_STATE is only the first non-space token, so "Active, 1Gbps, full-duplex" gives
+  # "Active," (comma included) and "Not present" gives "Not". Kept as is so existing
+  # users of this template see no change.
   ^\s*Link\s+State:\s*${LINK_STATE}(,)?(\s)?.*$$
   ^\s*Link\s+Ups:\s*${LINK_UPS_NUM}\s+Last:\s*${LINK_UPS_LAST}\s*$$
   ^\s*Link\s+Downs:\s*${LINK_DOWNS_NUM}\s+Last:\s*${LINK_DOWNS_LAST}\s*$$
   ^.*VLAN\s+ID:\s*${VLAN_ID}\s*$$
   ^\s*\S+\s+cfg:\s*$$
+  # VLAN cfg entries: "Internal Tag" is the VLAN carried untagged on the port,
+  # "802.1Q Tag" a VLAN carried tagged. VLAN_ID above is only the optional
+  # "Port-specific VLAN ID" sub-line.
+  ^\s*Name:\s*\S+,\s*Internal\s+Tag\s*=\s*${UNTAGGED_VLAN_ID}\s*,
+  ^\s*Name:\s*\S+,\s*802\.1Q\s+Tag\s*=\s*${TAGGED_VLAN_ID}\s*,
   ^\s*Name:.*,?
   ^\s*\S+\s*Tag=\S+\s+Mode=\S+\s+State=\S+\s*$$
   ^\s*(Protocol|Trunking|Members|EDP|ELSM|Learning|Jumbo):
@@ -44,4 +54,9 @@ Start
   ^\s*VMAN\s+CEP\s+egress\s+filtering:
   ^\s*(Isolation|PTP\s+Configured|Time-Stamping\s+Mode):
   ^\s*(\S+\s+)+VLANs?(\s+\S+)?:\s+\S+\s*$$
+  ^\s*(EEE|MACsec|auto-polarity|Forward-Error-Correction|Link-Flap\s+Detection):
+  ^\s*(QOS\s+Profile\s+Settings:\s+)?QP\d+\s+MinBw\s+=
+  ^\s*(Redundant\s+Type|Preferred\s+medium):
+  ^\s*(Copper|Fiber)\s+Medium\s+Configuration:
+  ^\s+$$
   ^. -> Error
