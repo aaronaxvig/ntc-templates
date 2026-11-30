@@ -4,7 +4,15 @@ Value VIRTUAL_ROUTER (.*)
 Value TYPE (.*)
 Value RANDOM_EARLY_DROP (.*)
 Value ADMIN_STATE (.*)
-Value LINK_STATE (\S+)
+Value CONFIGURED_SPEED (\S+(?:\s+sensing)?)
+Value CONFIGURED_DUPLEX (\S+)
+Value LINK_STATE ([^,\s]+(?:\s+[^,\s]+)*)
+Value LINK_SPEED (\S+)
+Value LINK_DUPLEX (\S+)
+Value FEC (Enabled|Disabled)
+Value FEC_MODE (.+?)
+Value JUMBO (\S+?)
+Value MTU (\d+)
 Value LINK_UPS_NUM (\d+)
 Value LINK_UPS_LAST (.*)
 Value LINK_DOWNS_NUM (\d+)
@@ -20,11 +28,17 @@ Start
   ^\s*Virtual-router:\s*${VIRTUAL_ROUTER}\s*$$
   ^\s*Type:\s*${TYPE}\s*$$
   ^\s*Random\s+Early\s+drop:\s*${RANDOM_EARLY_DROP}\s*$$
-  ^\s*Admin\s+state:\s*${ADMIN_STATE}
-  # LINK_STATE is only the first non-space token, so "Active, 1Gbps, full-duplex" gives
-  # "Active," (comma included) and "Not present" gives "Not". Kept as is so existing
-  # users of this template see no change.
-  ^\s*Link\s+State:\s*${LINK_STATE}(,)?(\s)?.*$$
+  ^\s*Admin\s+state:\s*${ADMIN_STATE}\s*$$ -> Continue
+  # Configured speed/duplex, e.g. "with  10G full-duplex" or "with  auto-speed sensing  auto-duplex".
+  # Newer EXOS: "with  auto-speed sensing (100G Advertised), auto-duplex (full-duplex Advertised)".
+  ^\s*Admin\s+state:.*\s+with\s+${CONFIGURED_SPEED}\s*\([^)]*\),\s*${CONFIGURED_DUPLEX}\s*\([^)]*\)\s*$$ -> Next
+  ^\s*Admin\s+state:.*\s+with\s+${CONFIGURED_SPEED}\s+${CONFIGURED_DUPLEX}\s*$$
+  ^\s*Admin\s+state:
+  # "Active, 1Gbps, full-duplex", "Ready", "Not present".
+  ^\s*Link\s+State:\s*${LINK_STATE},\s*${LINK_SPEED},\s*${LINK_DUPLEX}\s*$$
+  ^\s*Link\s+State:\s*${LINK_STATE}\s*,?\s*$$
+  ^\s*Jumbo:\s*${JUMBO},\s*MTU=\s*${MTU}\s*$$
+  ^\s*Jumbo:\s*${JUMBO}\s*$$
   ^\s*Link\s+Ups:\s*${LINK_UPS_NUM}\s+Last:\s*${LINK_UPS_LAST}\s*$$
   ^\s*Link\s+Downs:\s*${LINK_DOWNS_NUM}\s+Last:\s*${LINK_DOWNS_LAST}\s*$$
   ^.*VLAN\s+ID:\s*${VLAN_ID}\s*$$
@@ -37,6 +51,7 @@ Start
   ^\s*Name:.*,?
   ^\s*\S+\s*Tag=\S+\s+Mode=\S+\s+State=\S+\s*$$
   ^\s*(Protocol|Trunking|Members|EDP|ELSM|Learning|Jumbo):
+  ^\s*Multi-switch\s+LAG:
   ^\s*algorithm\s*$$
   ^\s*(\S+\s+)?Ethernet(\s+OAM)?:
   ^\s*\S+\s+(\S+\s+)*(Flooding|Rate):
@@ -54,7 +69,9 @@ Start
   ^\s*VMAN\s+CEP\s+egress\s+filtering:
   ^\s*(Isolation|PTP\s+Configured|Time-Stamping\s+Mode):
   ^\s*(\S+\s+)+VLANs?(\s+\S+)?:\s+\S+\s*$$
-  ^\s*(EEE|MACsec|auto-polarity|Forward-Error-Correction|Link-Flap\s+Detection):
+  ^\s*Forward-Error-Correction:\s*${FEC},\s*with\s+${FEC_MODE}\s*$$
+  ^\s*Forward-Error-Correction:\s*${FEC}\s*$$
+  ^\s*(EEE|MACsec|auto-polarity|Link-Flap\s+Detection):
   ^\s*(QOS\s+Profile\s+Settings:\s+)?QP\d+\s+MinBw\s+=
   ^\s*(Redundant\s+Type|Preferred\s+medium):
   ^\s*(Copper|Fiber)\s+Medium\s+Configuration:
