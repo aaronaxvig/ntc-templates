@@ -45,10 +45,11 @@ Start
   ^.*VLAN\s+ID:\s*${VLAN_ID}\s*$$
   ^\s*\S+\s+cfg:\s*$$
   # VLAN cfg entries: "Internal Tag" is the VLAN carried untagged on the port,
-  # "802.1Q Tag" a VLAN carried tagged. VLAN_ID above is only the optional
+  # "802.1Q Tag" a VLAN carried tagged. NetLogin MAC-based VLANs print the tag as
+  # "Internal Tag = <vid>(MAC-Based)". VLAN_ID above is only the optional
   # "Port-specific VLAN ID" sub-line.
-  ^\s*Name:\s*\S+,\s*Internal\s+Tag\s*=\s*${UNTAGGED_VLAN_ID}\s*,
-  ^\s*Name:\s*\S+,\s*802\.1Q\s+Tag\s*=\s*${TAGGED_VLAN_ID}\s*,
+  ^\s*Name:\s*\S+,\s*Internal\s+Tag\s*=\s*${UNTAGGED_VLAN_ID}(?:\([^)]*\))?\s*,
+  ^\s*Name:\s*\S+,\s*802\.1Q\s+Tag\s*=\s*${TAGGED_VLAN_ID}(?:\([^)]*\))?\s*,
   ^\s*Name:.*,?
   ^\s*\S+\s*Tag=\S+\s+Mode=\S+\s+State=\S+\s*$$
   ^\s*(Protocol|Trunking|Members|EDP|ELSM|Learning|Jumbo):
