@@ -9,7 +9,9 @@ parsed_sample:
     link_ups_last: "Wed Jan 07 10:31:19 2026"
     link_ups_num: "250"
     random_early_drop: "Unsupported"
+    tagged_vlan_id: []
     type: "UTP "
+    untagged_vlan_id: []
     virtual_router: "VR-Default"
     vlan_id: []
   - admin_state: "Enabled with  auto-speed sensing  auto-duplex"
@@ -21,7 +23,14 @@ parsed_sample:
     link_ups_last: "Tue Feb 10 09:01:48 2026"
     link_ups_num: "295"
     random_early_drop: "Unsupported"
+    tagged_vlan_id:
+      - "1101"
+      - "1201"
+      - "1102"
+      - "1202"
     type: "UTP "
+    untagged_vlan_id:
+      - "4001"
     virtual_router: "VR-Default"
     vlan_id:
       - "1101"
@@ -37,7 +46,9 @@ parsed_sample:
     link_ups_last: "--"
     link_ups_num: "0"
     random_early_drop: "Unsupported"
+    tagged_vlan_id: []
     type: "NONE "
+    untagged_vlan_id: []
     virtual_router: "VR-Default"
     vlan_id: []
   - admin_state: "Disabled with  10G full-duplex"
@@ -49,6 +60,8 @@ parsed_sample:
     link_ups_last: "--"
     link_ups_num: "0"
     random_early_drop: "Unsupported"
+    tagged_vlan_id: []
     type: "SF+_CX1m "
+    untagged_vlan_id: []
     virtual_router: "VR-Default"
     vlan_id: []

@@ -9,7 +9,12 @@ parsed_sample:
     link_ups_last: "Mon Apr 12 12:30:24 2021"
     link_ups_num: "0"
     random_early_drop: "Unsupported"
+    tagged_vlan_id:
+      - "2222"
+      - "1801"
     type: "NONE"
+    untagged_vlan_id:
+      - "1"
     virtual_router: "VR-Default"
     vlan_id:
       - "2222"
@@ -23,7 +28,12 @@ parsed_sample:
     link_ups_last: "Mon Jun 13 19:21:19 2022"
     link_ups_num: "1"
     random_early_drop: "Unsupported"
+    tagged_vlan_id:
+      - "2222"
+      - "1802"
     type: "NONE"
+    untagged_vlan_id:
+      - "1"
     virtual_router: "VR-Default"
     vlan_id:
       - "2222"
